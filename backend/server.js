@@ -1,8 +1,12 @@
 import 'dotenv/config';
+import dns from 'dns';
+dns.setServers(['8.8.8.8']);
 import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import postRoutes from "./routes/post_routes.js";
+import userRoutes from "./routes/user_routes.js";
+
 
 const app = express();
 const PORT = process.env.PORT || 9090;
@@ -14,6 +18,8 @@ app.use(express.json());
 
 // Main App Routes
 app.use("/api/v1/posts", postRoutes);
+app.use("/api/v1/users", userRoutes);
+
 
 // Health check
 app.get('/', (req, res) => {

@@ -1,13 +1,22 @@
-import mongoose from "mongoose";
+import mongoose,{Schema} from "mongoose";
 
-const postSchema = new mongoose.Schema({
-    title: {
-        type: String,
+const postSchema = new Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
         required: true,
     },
     body: {
         type: String,
         required: true,
+    },
+    likes: {
+        type: Number,
+        default: 0,
+    },
+    comments: {
+        type: Number,
+        default: 0,
     },
     createdAt: {
         type: Date,
